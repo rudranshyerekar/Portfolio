@@ -1,0 +1,40 @@
+/* Tailwind CSS (v4) */
+@import "tailwindcss";
+
+/* optional: smooth fonts */
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+/* Animated gradient blob behind hero */
+.hero-blob {
+  position: absolute;
+  inset: auto -10% -20% -10%;
+  height: 36rem;
+  filter: blur(80px);
+  opacity: 0.5;
+  background: radial-gradient(40% 40% at 30% 30%, rgba(217,70,239,0.6), transparent 60%),
+              radial-gradient(35% 35% at 70% 40%, rgba(20,184,166,0.5), transparent 60%),
+              radial-gradient(30% 30% at 50% 70%, rgba(56,189,248,0.45), transparent 60%);
+  animation: blobFloat 18s ease-in-out infinite;
+}
+
+@keyframes blobFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  25% { transform: translateY(-12px) rotate(5deg) scale(1.02); }
+  50% { transform: translateY(6px) rotate(-4deg) scale(1.03); }
+  75% { transform: translateY(-8px) rotate(3deg) scale(1.01); }
+}
+
+/* Nav link underline (activated via JS) */
+.nav-link { position: relative; }
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #f0abfc, #2dd4bf, #38bdf8);
+  transition: width 300ms ease;
+}
+.nav-link.active-underline::after { width: 100%; }
